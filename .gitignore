@@ -1,0 +1,12 @@
+.venv/
+.vercel/
+__pycache__/
+*.pyc
+.env*
+.DS_Store
+*.bak
+*.before-evidence
+*.eml
+!fixtures/suspicious.eml
+!fixtures/legitimate.eml
+!fixtures/ordinary.eml
