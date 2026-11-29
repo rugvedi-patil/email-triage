@@ -1,0 +1,6 @@
+From: Help Desk <support@studio.example>
+Reply-To: Support <support@studio.example>
+Subject: Demo support update
+Content-Type: text/html; charset=utf-8
+
+<a href="https://studio.example/help">https://studio.example/help</a>
