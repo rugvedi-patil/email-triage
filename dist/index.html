@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Email Triage</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./analyzer.js"></script>
+<script defer src="./samples.js"></script>
+<script defer src="./investigation.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">✉</span> Email Triage</div><span class="private"><i></i> On-device analysis</span></header>
+<main>
+<div class="intro"><h1>Investigate an email<span>.</span></h1><p>Inspect sender details, link destinations, and attachment names before you act.</p></div>
+<div class="layout">
+<section class="panel" aria-labelledby="input-title">
+<h2 id="input-title">Email input</h2>
+<div class="switch"><button id="file-mode" aria-pressed="true">Open .eml</button><button id="manual-mode" aria-pressed="false">Enter details</button></div>
+<div id="file-panel">
+<div class="drop" id="drop"><span aria-hidden="true" class="upload">↑</span><strong>Drop an email file here</strong><p>.eml files up to 10 MiB</p><label class="action">Choose file<input id="file" type="file" accept=".eml,message/rfc822"></label><p id="file-status" role="status" hidden></p><button id="remove-email-file" type="button" hidden>Remove file</button></div>
+</div>
+<form id="manual-panel" hidden>
+<label>From<input name="from" placeholder="sender@example.com" maxlength="1000"></label>
+<label>Reply-To<input name="reply" placeholder="reply@example.com" maxlength="1000"></label>
+<label>Displayed URL<input name="shown" placeholder="https://example.com" maxlength="4000"></label>
+<label>Link destination<input name="target" placeholder="https://example.com" maxlength="4000"></label>
+<label>Attachment names <small>One per line</small><textarea name="attachments" rows="2" maxlength="10000"></textarea></label>
+<button class="action" type="submit">Analyze details</button>
+</form>
+<div class="samples">
+  <h3 id="sample-mode-title">Try a fictional email</h3>
+  <p id="sample-mode-description">Choose an example below. No email file is selected.</p>
+  <div id="samples">
+    <button type="button" data-sample="suspicious">Suspicious</button>
+    <button type="button" data-sample="legitimate">Legitimate support</button>
+    <button type="button" data-sample="ordinary">Ordinary</button>
+    <button type="button" id="try-gmail-sample">Try a Gmail-style sample</button>
+  </div>
+</div>
+</section>
+<section class="panel result" aria-labelledby="result-title">
+<div class="result-top"><h2 id="result-title">Analysis</h2><button id="clear" hidden>Clear</button></div>
+<p id="status" role="status">Ready for an email</p>
+<div id="initial" class="initial"><span aria-hidden="true">◎</span><p>Open an email or try a sample to see the evidence here.</p></div>
+<details id="guided-case">
+  <summary>Practice a case with missing evidence</summary>
+  <p>A fictional email has a sender and a generic “View update” link. Which checks can you run?</p>
+  <button id="run-guided" type="button">Analyze practice email</button>
+  <details>
+    <summary>Reveal analyst notes</summary>
+    <p>The generic label gives you no displayed URL to compare. The missing Reply-To also prevents a reply-domain comparison. Verify the message through the organisation’s known website or contact.</p>
+  </details>
+</details>
+<div id="output" hidden><section id="file-review" class="card" aria-label="Selected email review" tabindex="-1" hidden></section><div id="findings"></div><details open><summary>Check coverage</summary><ul id="coverage"></ul></details>
+<details open>
+  <summary>Email evidence</summary>
+  <dl id="email-evidence"></dl>
+</details>
+<details>
+  <summary>Reported email authentication</summary>
+  <p>These claims come from the saved email. This app has not verified them or established which mail server you trust.</p>
+  <ul id="auth-evidence"></ul>
+</details>
+<details>
+  <summary>Export investigation note</summary>
+  <label for="analyst-note">Your notes</label>
+  <textarea id="analyst-note" rows="3" maxlength="4000"
+    placeholder="What did you verify? What remains uncertain?"></textarea>
+  <p>The export includes email evidence. Review it before sharing.</p>
+  <button id="export-note" type="button">Download Markdown</button>
+</details></div>
+</section>
+</div>
+<footer>Use findings alongside other evidence. This tool does not authenticate senders, follow links, or scan attachment contents.</footer>
+</main>
+</body>
+</html>
